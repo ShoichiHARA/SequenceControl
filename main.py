@@ -1,3 +1,5 @@
+import application as app
+
 """
 exe化は、以下のコマンドをターミナルで実行
 pyinstaller main.py --onefile --noconsole
@@ -5,7 +7,7 @@ pyinstaller main.py --onefile --noconsole
 
 
 def main():
-    pass
+    app.application()
 
 
 if __name__ == "__main__":
