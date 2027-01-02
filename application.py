@@ -17,8 +17,8 @@ class MainWin(tk.Frame):
         self.fil = File(self)                  # ファイルタブ
         self.edi = Edit(self)                  # 編集タブ
         self.sim = Simulation(self)            # シミュレーションタブ
-        self.set = None                        # 設定タブ
-        self.viw = None                        # 表示タブ
+        self.set = Setting(self)               # 設定タブ
+        self.viw = View(self)                  # 表示タブ
         self.hlp = None                        # ヘルプタブ
         self.men = Menu(self)                  # メニューバー
 
@@ -43,7 +43,10 @@ class Menu:
         self.mw.fil.menu()                                                    # ファイルメニュー中身
         self.mw.bar.add_cascade(label=self.mw.lag.edi, menu=self.mw.edi.men)  # 編集メニュー追加
         self.mw.bar.add_cascade(label=self.mw.lag.sim, menu=self.mw.sim.men)  # シミュレーションメニュー追加
-        self.mw.sim.menu()
+        self.mw.sim.menu()                                                    # シミュレーションメニュー中身
+        self.mw.bar.add_cascade(label=self.mw.lag.set, menu=self.mw.set.men)  # 設定メニュー追加
+        self.mw.bar.add_cascade(label=self.mw.lag.viw, menu=self.mw.viw.men)  # 表示メニュー追加
+        self.mw.viw.menu()                                                    # 表示メニュー中身
 
 
 # 編集タブクラス
@@ -62,15 +65,15 @@ class Edit:
 
     # メニュー追加
     def menu(self):
-        self.mw.bar.add_command(label=self.mw.lag.edi)
+        pass
 
 
 # シミュレーションタブ
 class Simulation:
     def __init__(self, mw: MainWin):
         # 定義
-        self.mw = mw                         # メインウインドウ
-        self.frm = tk.Frame(self.mw.master)  # フレーム
+        self.mw = mw                                # メインウインドウ
+        self.frm = tk.Frame(self.mw.master)         # フレーム
         self.men = tk.Menu(self.mw.bar, tearoff=0)  # シミュレーションメニュー
 
         # 設定
@@ -89,12 +92,11 @@ class Simulation:
 class Setting:
     def __init__(self, mw: MainWin):
         # 定義
-        self.mw = mw                         # メインウィンドウ
-        self.frm = tk.Frame(self.mw.master)  # フレーム
-        self.men = tk.Menu(self.mw.bar)
+        self.mw = mw                                # メインウィンドウ
+        self.frm = tk.Frame(self.mw.master)         # フレーム
+        self.men = tk.Menu(self.mw.bar, tearoff=0)  # 設定メニュー
 
         # 設定
-        self.mw.bar.add_cascade(label=self.mw.lag.set, menu=self.menu)  # 設定メニュー追加
 
     # ウィジェット
     def widgets(self):
@@ -103,6 +105,26 @@ class Setting:
     # メニュー追加
     def menu(self):
         pass
+
+
+# 表示タブ
+class View:
+    def __init__(self, mw: MainWin):
+        # 定義
+        self.mw = mw                                # メインウインドウ
+        self.frm = tk.Frame(self.mw.master)         # フレーム
+        self.men = tk.Menu(self.mw.bar, tearoff=0)  # 表示メニュー
+
+    # ウィジェット
+    def widgets(self):
+        pass
+
+    # メニュー追加
+    def menu(self):
+        self.men.add_command(label=self.mw.lag.lad, command=None)  # ラダー図
+        self.men.add_command(label=self.mw.lag.dvc, command=None)  # デバイスコメント
+        self.men.add_command(label=self.mw.lag.ioa, command=None)  # 割付表
+        self.men.add_command(label=self.mw.lag.dev, command=None)  # デバイス
 
 
 # ファイルタブ

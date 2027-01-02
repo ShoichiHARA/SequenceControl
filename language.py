@@ -19,6 +19,10 @@ class Language:
         self.rst = output(i, ["Reset", "初期化"])
         self.set = output(i, ["Setting", "設定"])
         self.viw = output(i, ["View", "表示"])
+        self.lad = output(i, ["Ladder Diagram", "ラダー図"])
+        self.dvc = output(i, ["Device Comment", "デバイスコメント"])
+        self.ioa = output(i, ["I/O Assignment", "I/O割付表"])
+        self.dev = output(i, ["Device", "デバイス"])
         self.hlp = output(i, ["Help", "ヘルプ"])
 
 
